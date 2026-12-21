@@ -41,4 +41,23 @@ The offline launcher loads the source when dependencies are installed. For a sou
 
 The hosted deployment requires Sites-managed identity headers, a D1 binding named `DB`, an R2 binding named `BUCKET`, and a private runtime secret named `PORTFOLIO_OWNER` containing the verified owner account email. Keep this secret out of source control. The platform must strip user-provided identity headers and supply the authenticated identity. The hosted Worker must never be deployed directly behind an untrusted proxy. The checked-in Site ID identifies the original project and grants no access. A different host needs its own verified authentication adapter, storage bindings, TLS and release configuration. Static hosting alone cannot run the editor.
 
+## Deploy the complete app to Vercel
+
+Vercel uses the Next.js route adapter in `app/[[...path]]/route.ts` to run the same portfolio and studio API. The Vercel deployment needs a Neon Postgres database, a **private** Vercel Blob store, and a Google OAuth client. Create and connect the Blob store to the Vercel project so its OIDC credentials are available to the deployment.
+
+Set these Vercel environment variables:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string |
+| `PORTFOLIO_OWNER` | The exact Google account email allowed to manage the studio |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
+| `NEXTAUTH_SECRET` | A long random secret for signing sessions |
+| `NEXTAUTH_URL` | The production URL, such as `https://your-project.vercel.app` |
+
+In Google Cloud Console, add `https://your-project.vercel.app/api/auth/callback/google` as an authorized redirect URI. Apply the database schema once before using the app: save the Neon connection string in an untracked `.env.local` file, then run `npm run db:migrate:vercel`. The deployment build is configured by `vercel.json`; import the repository in Vercel and deploy after the services and environment variables are ready.
+
+This creates a new database and private image store; it does not copy data from the original hosted Site. Export content from the existing studio and import it into the new one, then upload its images again. Inbox messages and version history are not transferred automatically.
+
 Read [the schema guide](docs/DATABASE.md), [security plan](docs/SECURITY.md) and [verification notes](docs/TESTING.md) before changing database or deployment settings.

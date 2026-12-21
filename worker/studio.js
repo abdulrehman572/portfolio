@@ -305,7 +305,7 @@ const plan=[
 async function boot(){try{
  const state=await api('state');doc=state.doc;version=state.version;live=state.live;historyRows=state.history
  paint();buttons();queue()
-}catch(e){main.replaceChildren(el('h2','Studio unavailable'),el('p',e.message),link('Sign in again','/signin-with-chatgpt?return_to=%2Fadmin'))}}
+}catch(e){main.replaceChildren(el('h2','Studio unavailable'),el('p',e.message),link('Sign in again','/api/auth/signin/google?callbackUrl=%2Fadmin'))}}
 boot()
 const studioHeader=document.querySelector('header')
 new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',studioHeader.offsetHeight+'px')).observe(studioHeader)

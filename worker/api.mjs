@@ -129,7 +129,7 @@ async function service(r,env,ctx,assets){
     if(doc.sections.some(s=>[s.topics,s.specialties].some(t=>t!==undefined&&!options(t).length)))return invalid()
     if(path.endsWith('validate'))return reply({doc})
     if(path.endsWith('preview'))return reply({html:render(doc,true)})
-    const changed=await db.prepare('INSERT OR IGNORE INTO editions(revision,action,published,stamp,document) SELECT ?,?,?,?,? WHERE COALESCE((SELECT MAX(revision) FROM editions),0)=?').bind(version+1,id,+publish,now,JSON.stringify(doc),version).run()
+    const changed=await db.prepare('INSERT OR IGNORE INTO editions(revision,action,published,stamp,document) SELECT ?,?,?,?,? WHERE COALESCE((SELECT MAX(revision) FROM editions),0)=? RETURNING revision').bind(version+1,id,+publish,now,JSON.stringify(doc),version).run()
     if(!changed.meta.changes&&!await db.prepare('SELECT revision FROM editions WHERE revision=? AND action=?').bind(version+1,id).first())return fail(409,'Another tab saved changes. Export your edits, then reload to compare.')
     console.info(publish?'Edition published':'Draft saved',version+1)
     return reply({version:version+1,stamp:now})

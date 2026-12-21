@@ -3,7 +3,7 @@
 <div class="right"><small id="saving" role="status">Connecting…</small><button id="save" disabled>Save draft</button><button id="publish" class="primary" disabled>Publish</button></div></header>
 <div class="layout">
 <aside><div class="rail"><nav id="nav"></nav>
-<div class="bottom"><a href="/" target="_blank" rel="noopener">View live site</a><a href="/signout-with-chatgpt?return_to=%2F" target="_top">Sign out</a></div></div></aside>
+<div class="bottom"><a href="/" target="_blank" rel="noopener">View live site</a><a href="/api/auth/signout?callbackUrl=%2F" target="_top">Sign out</a></div></div></aside>
 <main><div class="tools"><button id="sections">Sections</button><button id="wide">Preview</button></div><div id="content" aria-busy="true"><h1>Opening studio…</h1></div></main>
 <section id="preview"><div class="preview-bar"><strong>Live preview</strong><div><button data-size="desktop" class="active">Desktop</button><button data-size="phone">Phone</button><button id="expand">Expand</button></div></div><div class="stage"><iframe title="Draft portfolio" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div><p id="feedback" role="status"></p></section></div>
 <dialog><form method="dialog"><h2 id="question"></h2><p id="hint"></p><div class="right"><button value="cancel">Cancel</button><button value="ok" class="primary" id="yes">Continue</button></div></form></dialog>
