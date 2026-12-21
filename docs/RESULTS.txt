@@ -1,0 +1,6 @@
+PASS migration, access, validation, CSRF, draft, publish, stale edits, replay, content restore, inquiries, filtering, throttling, private media, rendering
+PASS local HTTP, private login, origin checks, assets, five section types, concurrent writes, media, contact, logout, data constraints, integrity and cold restore.
+found 0 vulnerabilities
+
+Site version 8
+Source revision 7619d0275c59e84006440e85d2f49328b6ad0ad5

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Abdul Rehman, software engineer based in Pakistan. Explore selected web, AI, desktop and mobile projects.">
+<meta name="theme-color" content="#060911">
+<title>Abdul Rehman — Software Engineer</title>
+<link rel="preload" href="type/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="abdul-cinematic.png" as="image">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress"></div><div class="pointer" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="Abdul Rehman home"><span class="mark"><i></i></span><span>Rehman<small>Digital</small></span></a>
+    <nav id="navigation" aria-label="Main"><a href="#top" aria-current="location">Home</a><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#story">Process</a><a href="#about">About</a></nav>
+    <div class="bar-right"><a class="pill nav-contact" href="#contact"><i data-icon="message"></i>Let's talk</a><button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><i></i></button></div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="backlight"></div><div class="spot"></div>
+  <div class="wrap intro">
+    <div class="hero-copy">
+      <div class="available"><span></span>Available for work</div>
+      <h1 id="hero-title" aria-label="Abdul Rehman"><span>Abdul</span> <span class="gradient">Rehman<span class="period">.</span></span></h1>
+      <div class="role"><span class="sr">Software engineer, full-stack developer and AI developer</span><span class="steady" aria-hidden="true">Software Engineer</span><span class="divider" aria-hidden="true">/</span><span id="type" aria-hidden="true">Web</span><span class="caret" aria-hidden="true"></span></div>
+      <p>I build retail software, camera monitoring tools and learning apps for web, desktop and mobile.</p>
+      <div class="actions"><a class="pill primary" href="#work"><i data-icon="grid"></i>View my work</a><a class="pill" href="https://github.com/abdulrehman572" rel="noopener noreferrer" target="_blank"><i data-icon="github"></i>GitHub</a></div>
+    </div>
+    <div class="portrait-space">
+      <div class="bloom"></div><canvas class="sky" aria-hidden="true"></canvas>
+      <img class="portrait" width="1199" height="1312" src="abdul-cinematic.png" alt="Abdul Rehman wearing a black blazer" fetchpriority="high">
+      <canvas class="streak" aria-hidden="true"></canvas>
+      <a class="satellite code" href="#web" aria-label="Explore web development"><span><img src="studio/0.png" alt=""><canvas width="288" height="288" aria-hidden="true"></canvas></span><b>Web development</b></a>
+      <a class="satellite stack" href="#apps" aria-label="Explore desktop and mobile apps"><span><img src="studio/1.png" alt=""><canvas width="288" height="288" aria-hidden="true"></canvas></span><b>Desktop &amp; mobile</b></a>
+      <a class="satellite knot" href="#vision" aria-label="Explore AI and computer vision"><span><img src="studio/2.png" alt=""><canvas width="288" height="288" aria-hidden="true"></canvas></span><b>AI &amp; vision</b></a>
+    </div>
+  </div>
+  <div class="wrap hero-foot">
+    <a href="#work" class="scroll"><i class="mouse"></i>Scroll to explore</a>
+    <div class="foot-rule"></div>
+    <div class="where"><i data-icon="globe"></i>Pakistan <span id="clock"></span></div>
+    <button class="motion" aria-label="Pause animations" aria-pressed="true" type="button"><span class="sound"><i></i><i></i><i></i><i></i><i></i></span><span id="motion-label">Motion on</span></button>
+  </div>
+</section>
+<section class="section wrap" id="work" aria-labelledby="work-title">
+ <div class="head reveal"><h2 id="work-title">Selected <em>work.</em></h2><a class="quiet" href="https://github.com/abdulrehman572" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>More on GitHub</a></div>
+ <div class="gallery reveal">
+  <div class="choices" aria-label="Choose a project">
+   <button class="choice" aria-pressed="true" data-project="pos"><span>Retail software</span><strong>Khubaib POS Pro</strong><i data-icon="chart"></i></button>
+   <button class="choice" aria-pressed="false" data-project="sentinel"><span>Computer vision</span><strong>Cyber Sentinel Pro</strong><i data-icon="focus"></i></button>
+   <button class="choice" aria-pressed="false" data-project="logic"><span>Interactive learning</span><strong>Little Logic Heroes</strong><i data-icon="blocks"></i></button>
+  </div>
+  <div id="preview" data-mode="pos">
+    <div class="display-stage">
+      <div class="device">
+       <div class="lid"><div class="lens"></div><div class="screen" aria-hidden="true"></div></div>
+       <div class="keyboard"><div></div></div>
+      </div>
+      <span class="mock-caption">Concept preview</span>
+    </div>
+    <div class="project-summary"><div aria-live="polite"><h3 id="project-title">Khubaib POS Pro</h3><p id="project-intro">A retail workspace for checkout, inventory and sales reporting.</p></div><button class="pill small details">View project <i data-icon="plus"></i></button></div>
+  </div>
+ </div>
+</section>
+<section class="section wrap" id="expertise" aria-labelledby="expertise-title">
+ <div class="head reveal"><h2 id="expertise-title">My <em>expertise.</em></h2></div>
+ <div class="services">
+  <details class="reveal" id="web" name="services" open><summary><img src="studio/0.png" alt="" loading="lazy"><h3>Web development</h3><span>HTML / CSS / JavaScript / PHP</span><i data-icon="plus"></i></summary>
+   <div class="service-body"><p>I build responsive websites and business dashboards, connecting what users see to the data and workflows behind it. For a retail app, that means keeping checkout and inventory in sync.</p><a class="quiet" href="#work" data-show="pos">See Khubaib POS Pro</a></div></details>
+  <details class="reveal" id="vision" name="services"><summary><img src="studio/2.png" alt="" loading="lazy"><h3>AI &amp; computer vision</h3><span>Python / OpenCV / YOLO</span><i data-icon="plus"></i></summary>
+   <div class="service-body"><p>I work with live video, object detection and automation. My camera software brings feeds, detection settings and alerts into one desktop interface.</p><a class="quiet" href="#work" data-show="sentinel">See Cyber Sentinel Pro</a></div></details>
+  <details class="reveal" id="apps" name="services"><summary><img src="studio/1.png" alt="" loading="lazy"><h3>Desktop &amp; mobile apps</h3><span>PyQt / Kotlin / Firebase</span><i data-icon="plus"></i></summary>
+   <div class="service-body"><p>I build tools for Windows and Android, including multi-camera monitoring software and a personal diary app. I design around the controls people use every day.</p><a class="quiet" href="https://github.com/abdulrehman572" target="_blank" rel="noopener noreferrer">Browse my repositories</a></div></details>
+ </div>
+</section>
+<section id="story" aria-label="My development process">
+ <div class="pin">
+  <div class="wrap steps">
+   <div class="step-copy"><div class="eyebrow">My process</div>
+   <div class="step-text"><h2 id="step-title">Map the <em>workflow.</em></h2><p id="step-p">I start with one task a person needs to finish. For a point-of-sale system, I trace a sale from the first scan to the printed receipt.</p></div>
+   <div class="chapters"><button aria-current="step">Discover</button><button>Build</button><button>Deliver</button></div>
+   <div class="meter"><i></i></div></div>
+   <div class="assembly" aria-hidden="true" data-step="0"><div class="platform"></div><div class="workbench">
+    <div class="board foundation"></div>
+    <div class="board framework"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="board solution"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section wrap" id="about">
+ <div class="about reveal">
+   <div class="photo"><img width="1254" height="1254" src="abdul-rehman.webp" loading="lazy" alt="Abdul Rehman"></div>
+   <div><div class="eyebrow">About me</div><h2>Developer <em>&amp; teacher.</em></h2>
+   <p>I'm Abdul Rehman, a software engineer based in Pakistan. I split my time between building software and teaching programming.</p>
+   <p>Both jobs start with the same question. What’s the person on the other side trying to do? That shapes how I explain a Python loop, design a checkout screen or organize a wall of camera feeds.</p>
+   <a href="#contact" class="pill">Let's work together</a></div>
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="wrap inquiry">
+  <div class="reveal"><div class="available"><span></span>Available for remote work</div><h2>Let’s build<br><em>something.</em></h2>
+  <p>Tell me who will use your product and what it needs to do.</p><a href="https://github.com/abdulrehman572" target="_blank" rel="noopener noreferrer" class="quiet"><i data-icon="github"></i>github.com/abdulrehman572</a></div>
+  <form id="brief" class="reveal">
+    <label>Your name<input required maxlength="100" name="name" autocomplete="name" placeholder="Name"></label>
+    <label>Email address<input type="email" required name="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>What do you need?<select name="type"><option>Website or web app</option><option>AI or computer vision</option><option>Desktop or mobile app</option><option>Other collaboration</option></select></label>
+    <label>Project details<textarea name="details" required maxlength="4000" placeholder="What should the first version do?" rows="3"></textarea></label>
+    <button class="pill primary">Prepare project brief</button><small>This prototype creates a brief you can copy. It doesn’t send a message.</small>
+    <div id="output" hidden><label>Project brief<textarea readonly rows="5"></textarea></label><button class="pill small" id="copy" type="button">Copy brief</button><span role="status"></span></div>
+  </form>
+ </div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Abdul Rehman</span><a href="#top">Back to top</a></footer>
+<dialog aria-labelledby="modal-title"><div class="dialog-inner"><div class="dialog-top"><span class="eyebrow">Project details</span><button aria-label="Close project" class="dismiss"><i data-icon="plus"></i></button></div>
+ <div id="project-data"></div><a class="pill primary" href="#contact" id="discuss">Discuss a similar project</a></div></dialog>
+<script type="module" src="portfolio.mjs"></script>
+</body>
+</html>

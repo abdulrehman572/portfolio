@@ -1,0 +1,14 @@
+(()=>{
+const stage=document.getElementById('portrait-stage'),art=document.getElementById('workstation-art'),toggle=document.getElementById('hero-motion'),lookButton=document.getElementById('desk-look-button'),status=document.getElementById('desk-status'),terminal=document.getElementById('terminal-command'),idle=document.getElementById('desk-idle'),look=document.getElementById('desk-look');if(!art||!stage||!lookButton)return;
+let hovering=false,manual=false,ready=false,lastActivity=0,activity=0,leaveTimer=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches||stage.classList.contains('paused');
+let messages=['Editing source code','Running interface checks','Building intelligent systems','Optimizing user experience','Compiling next idea'];
+function setLooking(){let on=ready&&(hovering||manual);stage.classList.toggle('looking',on);lookButton.setAttribute('aria-pressed',String(on));status.textContent=on?'Back to work':'Hover to say hello';terminal.textContent=on?'Hello, glad you’re here!':'Building something new';}
+Promise.all([idle.decode().catch(()=>{}),look.decode().catch(()=>{})]).then(()=>{ready=idle.naturalWidth>0&&look.naturalWidth>0;setLooking()});
+stage.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||paused)return;clearTimeout(leaveTimer);hovering=true;setLooking()});
+stage.addEventListener('pointerleave',()=>{clearTimeout(leaveTimer);leaveTimer=setTimeout(()=>{hovering=false;manual=false;setLooking()},150);stage.style.setProperty('--spot-opacity',0);stage.style.setProperty('--art-x','0px');stage.style.setProperty('--art-y','0px')});
+stage.addEventListener('pointermove',e=>{if(paused||e.pointerType==='touch')return;const r=stage.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));stage.style.setProperty('--light-x',(20+x*72)+'%');stage.style.setProperty('--light-y',(16+y*70)+'%');stage.style.setProperty('--spot-opacity',.8);stage.style.setProperty('--art-x',((x-.5)*8)+'px');stage.style.setProperty('--art-y',((y-.5)*5)+'px');let now=performance.now();if(now-lastActivity>2200&&hovering){terminal.textContent=messages[activity++%messages.length];lastActivity=now;}});
+lookButton.addEventListener('click',()=>{manual=!(stage.classList.contains('looking'));hovering=false;setLooking()});
+art.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){manual=!manual;hovering=false;setLooking()}});
+toggle.addEventListener('click',()=>{setTimeout(()=>{paused=matchMedia('(prefers-reduced-motion: reduce)').matches||stage.classList.contains('paused');if(paused){hovering=manual=false;stage.style.setProperty('--spot-opacity',0);setLooking()}},0)});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused){hovering=manual=false;setLooking()}});
+})();
